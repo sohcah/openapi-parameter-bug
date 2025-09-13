@@ -1,0 +1,22 @@
+@WebApplication1_HostAddress = http://localhost:5182
+
+# Will fail - missing City parameter
+
+GET {{WebApplication1_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+# Will success - has City parameter
+
+GET {{WebApplication1_HostAddress}}/weatherforecast/?city=London
+Accept: application/json
+
+###
+
+# OpenAPI Schema has City not marked as "required": true
+
+GET {{WebApplication1_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
